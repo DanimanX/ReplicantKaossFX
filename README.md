@@ -21,6 +21,27 @@ drive -> bitcrush (S&H + quantize) -> ring mod (stereo detuned)
 - **MODE**: character presets — `NEON` (bright shimmer), `ANDROID` (robotic/vocoder-ish), `GLITCH` (max corruption), `VOID` (dark, cavernous delay).
 - Fixed params: `RING`, `RESO`, `SPACE` (delay feedback), `DRIVE`.
 
+### Signal chain stages
+
+| # | Stage | Description |
+|---|-------|-------------|
+| 1 | Drive | Soft-clipped input gain (up to 25x) for grit and saturation |
+| 2 | Bitcrush | Sample & hold + quantization, 16→2 bits with sample-rate reduction down to ~1 kHz |
+| 3 | Ring modulator | Metallic ring modulation with slightly detuned L/R oscillators for stereo width |
+| 4 | DC blocker | Removes DC offset introduced by the ring modulator |
+| 5 | Resonant lowpass | 300 Hz–7.8 kHz cutoff (closes as CRUSH increases), Q up to ~25, slow LFO sweep |
+| 6 | Glitch buffer | LCG-driven jumps into the signal's own recent past — corrupted-data stutter |
+| 7 | Ping-pong delay | Tempo-synced dotted-8th stereo delay with cross feedback, followed by dry/wet crossfade |
+
+### Character modes
+
+| Mode | Description |
+|------|-------------|
+| NEON | Bright and shimmering: high ring frequency, open filter, medium delay |
+| ANDROID | Robotic, vocoder-ish: low ring frequency, heavy ring amount, closed resonant filter |
+| GLITCH | Maximum corruption: doubled glitch rate, extra crush, tight delay |
+| VOID | Dark and cavernous: deep ring, closed filter, boosted delay feedback |
+
 ## Build
 
 Requires the logue SDK toolchain (already downloaded at `logue-sdk/tools/gcc/`) and the CMSIS submodule initialized.

@@ -6,6 +6,8 @@ Cyberpunk futuristic effect unit for the [Korg Nu:Tekt NTS-3 kaoss pad kit](http
 
 ## Acid FX collection
 
+![REPLICANT acid FX promo](assets/replicant_promo.gif)
+
 This repo also ships **15 acid-music effect units** under [`fx/`](fx/), generated from a shared DSP library (`fx/fx_common/fx_dsp.hpp`) via `gen_fx.py` + `effects.py`. Build them all with `./build_all.sh`.
 
 | # | Unit | Type | X | Y | Depth | Extra |

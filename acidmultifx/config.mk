@@ -1,0 +1,10 @@
+PROJECT := acidmultifx
+PROJECT_TYPE := genericfx
+UCSRC = header.c
+UCXXSRC = unit.cc
+UASMSRC =
+UASMXSRC =
+UINCDIR  = ../fx/fx_common
+ULIBDIR =
+ULIBS  = -lm
+UDEFS =

@@ -28,6 +28,30 @@ This repo also ships **15 acid-music effect units** under [`fx/`](fx/), generate
 
 All 15 use dev_id `DNMX` and unit_ids `0x01`–`0x0F`. Each is ~5–11KB (well under the 32KB limit).
 
+### 15-in-1: ACID MULTIFX
+
+All 15 effects are also squished into a **single unit** — [`acidmultifx/`](acidmultifx/) (`ACID MULTIFX`, unit_id `0x10`, ~20KB). A `MODE` string parameter (toggle curve) selects the effect; `CTRL1`/`CTRL2`/`MIX`/`CTRL3` map to each effect's primary/secondary/mix/extra controls. One slot instead of fifteen.
+
+| MODE | CTRL1 | CTRL2 | MIX | CTRL3 |
+|------|-------|-------|-----|-------|
+| ACID CHORUS | rate | depth | mix | fb |
+| DUB DELAY | time | feedback | mix | drive |
+| GRANULAR | density | — | mix | size |
+| ACID PHASER | rate | reso | mix | fb |
+| FLANGER | rate | depth | mix | fb |
+| AUTO WAH | sens | Q | mix | freq |
+| RESO SWEEP | cutoff | reso | mix | decay |
+| CRUSH DELAY | bits | time | mix | fb |
+| TAPE STOP | rate | depth | mix | — |
+| RING MOD | freq | amount | mix | — |
+| TREMOLO | rate | depth | mix | — |
+| DISTORTION | drive | tone | mix | — |
+| SPACE REVERB | size | damp | mix | — |
+| STUTTER | rate | feedback | mix | — |
+| FILTER DRIVE | cutoff | drive | mix | reso |
+
+Build it with `make -C acidmultifx install` (same SDK overrides as `build_all.sh`).
+
 ## The effect
 
 A "data degradation" chain inspired by replicant voices and neon-drenched dystopia:

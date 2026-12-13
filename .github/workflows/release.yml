@@ -29,12 +29,16 @@ jobs:
         working-directory: logue-sdk
         run: bash tools/gcc/get_gcc_10_3-2021_10_linux.sh
 
-      - name: Build unit
+      - name: Build REPLICANT
         run: LOGUE_SDK=$GITHUB_WORKSPACE/logue-sdk ./build.sh install
+
+      - name: Build 15 acid FX units
+        run: LOGUE_SDK=$GITHUB_WORKSPACE/logue-sdk ./build_all.sh
 
       - name: Create GitHub release
         run: >
-          gh release create "${GITHUB_REF_NAME}" replicant_kaoss_fx.nts3unit
+          gh release create "${GITHUB_REF_NAME}"
+          replicant_kaoss_fx.nts3unit fx/fx[0-9][0-9]_*/*.nts3unit
           --title "REPLICANT ${GITHUB_REF_NAME}"
           --generate-notes
         env:

@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout unit project
+        uses: actions/checkout@v4
+
+      - name: Checkout logue SDK
+        uses: actions/checkout@v4
+        with:
+          repository: korginc/logue-sdk
+          path: logue-sdk
+
+      - name: Init CMSIS submodule
+        working-directory: logue-sdk
+        run: git submodule update --init platform/ext/CMSIS
+
+      - name: Install ARM toolchain
+        working-directory: logue-sdk
+        run: bash tools/gcc/get_gcc_10_3-2021_10_linux.sh
+
+      - name: Build unit
+        run: LOGUE_SDK=$GITHUB_WORKSPACE/logue-sdk ./build.sh install
+
+      - name: Create GitHub release
+        run: >
+          gh release create "${GITHUB_REF_NAME}" replicant_kaoss_fx.nts3unit
+          --title "REPLICANT ${GITHUB_REF_NAME}"
+          --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

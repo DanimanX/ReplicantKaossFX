@@ -2,7 +2,7 @@
 # Build REPLICANT for NTS-3 kaoss pad kit.
 # The project lives outside logue-sdk, so SDK paths are overridden here.
 set -e
-SDK=/Users/danimanx/code/logue-sdk
+SDK=${LOGUE_SDK:-/Users/danimanx/code/logue-sdk}
 cd "$(dirname "$0")"
 make "$@" \
   TOOLSDIR=$SDK/tools \

@@ -2,3 +2,5 @@ build/
 .dep
 *.o
 .DS_Store
+fx/*/build/
+*.nts3unit

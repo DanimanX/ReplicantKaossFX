@@ -1,0 +1,10 @@
+PROJECT := fx10_ringmod
+PROJECT_TYPE := genericfx
+UCSRC = header.c
+UCXXSRC = unit.cc
+UASMSRC =
+UASMXSRC =
+UINCDIR  = ../fx_common
+ULIBDIR =
+ULIBS  = -lm
+UDEFS =

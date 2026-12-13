@@ -4,6 +4,30 @@
 
 Cyberpunk futuristic effect unit for the [Korg Nu:Tekt NTS-3 kaoss pad kit](https://www.korg.com/products/dj/nts_3), built with the [logue SDK](https://github.com/korginc/logue-sdk) (`platform/nts-3_kaoss`, genericfx module).
 
+## Acid FX collection
+
+This repo also ships **15 acid-music effect units** under [`fx/`](fx/), generated from a shared DSP library (`fx/fx_common/fx_dsp.hpp`) via `gen_fx.py` + `effects.py`. Build them all with `./build_all.sh`.
+
+| # | Unit | Type | X | Y | Depth | Extra |
+|---|------|------|---|---|-------|-------|
+| 01 | ACID CHORUS | chorus + reso LP | rate | depth | mix | fb |
+| 02 | DUB DELAY | analog delay + drive | time | feedback | mix | drive |
+| 03 | GRANULAR FREEZE | granular texture | grains | density | mix | size |
+| 04 | ACID PHASER | 4-stage phaser | rate | reso | mix | fb |
+| 05 | FLANGER | flanger | rate | depth | mix | fb |
+| 06 | AUTO WAH | envelope wah | sens | Q | mix | freq |
+| 07 | RESO SWEEP | acid filter sweep | cutoff | reso | mix | decay |
+| 08 | CRUSH DELAY | bitcrush + delay | bits | time | mix | fb |
+| 09 | TAPE STOP | tape stop/slowdown | rate | depth | mix | — |
+| 10 | RING MOD | ring modulation | freq | amount | mix | — |
+| 11 | TREMOLO | tremolo/amp | rate | depth | mix | — |
+| 12 | ACID DISTORTION | distortion + tone | drive | tone | mix | — |
+| 13 | SPACE REVERB | Schroeder reverb | size | damp | mix | — |
+| 14 | STUTTER | rhythmic stutter | rate | feedback | mix | — |
+| 15 | FILTER DRIVE | reso filter + drive | cutoff | drive | mix | reso |
+
+All 15 use dev_id `DNMX` and unit_ids `0x01`–`0x0F`. Each is ~5–11KB (well under the 32KB limit).
+
 ## The effect
 
 A "data degradation" chain inspired by replicant voices and neon-drenched dystopia:
